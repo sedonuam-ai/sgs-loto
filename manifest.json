@@ -1,15 +1,1 @@
-{
-  "name": "SAME GLOBAL SERVICE LOTO",
-  "short_name": "SGS LOTO",
-  "description": "Système Loto Combinatoire - 9 Boutons / 36 Grilles",
-  "start_url": "./loto_app.html",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0a0e1a",
-  "theme_color": "#0a0e1a",
-  "lang": "fr",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ]
-}
+
