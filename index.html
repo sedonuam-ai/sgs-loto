@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SGS LOTO">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="description" content="SAME GLOBAL SERVICE - Système Loto Combinatoire">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>SAME GLOBAL SERVICE LOTO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;800&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --accent: #f59e0b;
+    --accent2: #ef4444;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: #1e293b;
+    --gold: #fbbf24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(245,158,11,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(59,130,246,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  .app-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 0 80px;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--accent);
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .logo span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    font-family: 'Exo 2', sans-serif;
+  }
+
+  .total-badge {
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    color: #000;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 16px 16px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* 9 BUTTONS GRID */
+  .buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 0 12px;
+    contain: layout;
+  }
+
+  .btn-loto {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 90px;
+    -webkit-tap-highlight-color: transparent;
+    will-change: auto;
+    transform: translateZ(0);
+    contain: layout style;
+  }
+
+  .btn-loto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn-loto:hover::before, .btn-loto:active::before { opacity: 1; }
+
+  .btn-loto:active {
+    transform: scale(0.96);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(245,158,11,0.3);
+  }
+
+  .btn-loto.active {
+    border-color: var(--accent);
+    background: linear-gradient(145deg, #1e2d3d, #0f1f2e);
+    box-shadow: 0 0 20px rgba(245,158,11,0.2);
+  }
+
+  .btn-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .btn-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .btn-dot-row {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* Point rouge sur chaque bouton — allumé si numéro du tirage présent */
+  .btn-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2a1010;
+    border: 1.5px solid #4a2020;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+
+  .btn-dot.active-dot {
+    background: #ef4444;
+    border-color: #ef4444;
+    box-shadow: 0 0 8px #ef4444, 0 0 18px rgba(239,68,68,0.55);
+    animation: dot-blink 0.9s ease-in-out infinite;
+    will-change: opacity;
+    transform: translateZ(0);
+  }
+
+  @keyframes dot-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.15; }
+  }
+
+  .btn-loto.winning {
+    border-color: rgba(239,68,68,0.45);
+    box-shadow: 0 0 12px rgba(239,68,68,0.12);
+  }
+
+  .btn-hit-count {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #10b981;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-hit-count.invis { opacity: 0; }
+
+  /* GRIDS PANEL */
+  .grids-panel {
+    margin: 12px;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .grids-header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .grids-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .grids-count {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .grids-list {
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .grids-list::-webkit-scrollbar { width: 4px; }
+  .grids-list::-webkit-scrollbar-track { background: transparent; }
+  .grids-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .grid-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .grid-row.has-win {
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  .grid-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    color: var(--muted);
+    width: 20px;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .grid-balls {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .ball {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .ball-normal {
+    background: linear-gradient(145deg, #1e3a5f, #0f2740);
+    color: #93c5fd;
+    border: 1px solid #1e40af;
+  }
+
+  .ball-hit {
+    background: linear-gradient(145deg, #065f46, #047857);
+    color: #6ee7b7;
+    border: 1px solid #10b981;
+    box-shadow: 0 0 8px rgba(16,185,129,0.4);
+    animation: pulse-green 1.5s infinite;
+  }
+
+  @keyframes pulse-green {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .win-badge {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .win-5 { background: var(--gold); color: #000; }
+  .win-4 { background: #8b5cf6; color: #fff; }
+  .win-3 { background: #3b82f6; color: #fff; }
+  .win-2 { background: #10b981; color: #fff; }
+  .win-0 { background: transparent; color: transparent; }
+
+  /* TIRAGE SECTION */
+  .tirage-section {
+    margin: 0 12px 12px;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .tirage-header {
+    background: linear-gradient(135deg, #1e1e3d, #0f0f2a);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tirage-icon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 8px var(--purple);
+    animation: blink 1.4s infinite;
+  }
+
+  .tirage-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    color: #a78bfa;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .tirage-body {
+    padding: 12px;
+  }
+
+  .tirage-inputs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .tirage-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 2px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .tirage-input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 10px rgba(139,92,246,0.2);
+  }
+
+  .tirage-input::placeholder {
+    color: var(--muted);
+    font-size: 10px;
+    font-family: 'Exo 2', sans-serif;
+  }
+
+  .tirage-drawn {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .drawn-ball {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #4c1d95, #2e1065);
+    border: 2px solid #7c3aed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 900;
+    color: #c4b5fd;
+    box-shadow: 0 0 12px rgba(124,58,237,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .drawn-ball.empty {
+    background: var(--surface2);
+    border-color: var(--border);
+    color: var(--border);
+    font-size: 18px;
+    box-shadow: none;
+  }
+
+  .btn-verif {
+    width: 100%;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+  }
+
+  .btn-verif:hover {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+  }
+
+  .btn-verif:active { transform: scale(0.98); }
+
+  .btn-reset {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 8px;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .btn-reset:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* GAINS SUMMARY */
+  .gains-summary {
+    margin: 0 12px 12px;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--green);
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(16,185,129,0.1);
+  }
+
+  .gains-header {
+    background: linear-gradient(135deg, #064e3b, #022c22);
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(16,185,129,0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .gains-icon {
+    font-size: 14px;
+  }
+
+  .gains-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .gains-body {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .gain-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--surface2);
+  }
+
+  .gain-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .gain-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .gain-value.highlight { color: var(--gold); }
+  .gain-value.good { color: var(--green); }
+
+  .total-pairs {
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05));
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+  }
+
+  .total-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+
+  .total-value {
+    font-family: 'Orbitron', monospace;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 12px rgba(16,185,129,0.5);
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #065f46, #047857);
+    color: #6ee7b7;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--green);
+    box-shadow: 0 8px 24px rgba(16,185,129,0.3);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 200;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .empty-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    opacity: 0.4;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex;
+    gap: 6px;
+    padding: 0 12px 10px;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* number inputs no arrows */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type=number] { -moz-appearance: textfield; }
+
+  .no-select { user-select: none; -webkit-user-select: none; }
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="logo">
+        SAME GLOBAL SERVICE
+        <span>SYSTÈME LOTO COMBINATOIRE</span>
+      </div>
+      <div class="total-badge" id="totalBadge">9 BOUTONS</div>
+    </div>
+  </header>
+
+  <!-- BUTTONS SECTION -->
+  <div class="section-title">Sélection du Bouton</div>
+
+  <div class="buttons-grid no-select" id="buttonsGrid"></div>
+
+  <!-- STATS -->
+  <div class="section-title">Statistiques</div>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="statGrids">0</div>
+      <div class="stat-label">Grilles</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statNums">0</div>
+      <div class="stat-label">Numéros</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statWins">0</div>
+      <div class="stat-label">Gagnantes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statPairs">0</div>
+      <div class="stat-label">Paires</div>
+    </div>
+  </div>
+
+  <!-- GRIDS PANEL -->
+  <div class="grids-panel">
+    <div class="grids-header">
+      <span class="grids-title" id="gridsTitle">SÉLECTIONNEZ UN BOUTON</span>
+      <span class="grids-count" id="gridsCount"></span>
+    </div>
+    <div class="grids-list" id="gridsList">
+      <div class="empty-state">
+        <div class="empty-icon">🎰</div>
+        Appuyez sur un bouton pour afficher les 36 grilles générées
+      </div>
+    </div>
+  </div>
+
+  <!-- TIRAGE SECTION -->
+  <div class="tirage-section">
+    <div class="tirage-header">
+      <div class="tirage-icon"></div>
+      <span class="tirage-title">RÉSULTAT TIRAGE OFFICIEL</span>
+    </div>
+    <div class="tirage-body">
+      <div class="tirage-drawn" id="tirageDrawn">
+        <div class="drawn-ball empty" id="db0">?</div>
+        <div class="drawn-ball empty" id="db1">?</div>
+        <div class="drawn-ball empty" id="db2">?</div>
+        <div class="drawn-ball empty" id="db3">?</div>
+        <div class="drawn-ball empty" id="db4">?</div>
+      </div>
+      <div class="tirage-inputs">
+        <input type="number" class="tirage-input" id="t1" min="1" max="90" placeholder="N°1">
+        <input type="number" class="tirage-input" id="t2" min="1" max="90" placeholder="N°2">
+        <input type="number" class="tirage-input" id="t3" min="1" max="90" placeholder="N°3">
+        <input type="number" class="tirage-input" id="t4" min="1" max="90" placeholder="N°4">
+        <input type="number" class="tirage-input" id="t5" min="1" max="90" placeholder="N°5">
+      </div>
+      <button class="btn-verif" onclick="verifierGains()">🔍 VÉRIFIER LES GAINS</button>
+      <button class="btn-reset" onclick="resetAll()">✕ Réinitialiser</button>
+    </div>
+  </div>
+
+  <!-- GAINS (shown after verification) -->
+  <div class="gains-summary" id="gainsSection" style="display:none;">
+    <div class="gains-header">
+      <span class="gains-icon">🏆</span>
+      <span class="gains-title">TABLEAU DES GAINS</span>
+    </div>
+    <div class="gains-body" id="gainsBody"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA FROM EXCEL FILE
+// ============================================================
+const BOUTONS_DATA = {
+  1: {
+    base: [1,10,19,28,37,46,55,64,73,82],
+    grids: [
+      [1,10,19,28,37],[1,10,19,28,46],[1,10,19,37,46],[1,10,28,37,46],[1,19,28,37,46],
+      [1,10,37,46,55],[1,10,37,46,64],[1,10,37,55,64],[1,10,46,55,64],[1,37,46,55,64],
+      [1,10,55,64,73],[1,10,55,64,82],[1,10,55,73,82],[1,10,64,73,82],[1,55,64,73,82],
+      [10,19,28,37,46],[10,37,46,55,64],[10,55,64,73,82],
+      [19,28,37,46,55],[19,28,37,46,64],[19,28,37,55,64],[19,28,46,55,64],[19,37,46,55,64],
+      [19,28,55,64,73],[19,28,55,64,82],[19,28,55,73,82],[19,28,64,73,82],[19,55,64,73,82],
+      [28,37,46,55,64],[28,55,64,73,82],
+      [37,46,55,64,73],[37,46,55,64,82],[37,46,55,73,82],[37,46,64,73,82],[37,55,64,73,82],
+      [46,55,64,73,82]
+    ]
+  },
+  2: {
+    base: [2,11,20,29,38,47,56,65,74,83],
+    grids: [
+      [2,11,20,29,38],[2,11,20,29,47],[2,11,20,38,47],[2,11,29,38,47],[2,20,29,38,47],
+      [2,11,38,47,56],[2,11,38,47,65],[2,11,38,56,65],[2,11,47,56,65],[2,38,47,56,65],
+      [2,11,56,65,74],[2,11,56,65,83],[2,11,56,74,83],[2,11,65,74,83],[2,56,65,74,83],
+      [11,20,29,38,47],[11,38,47,56,65],[11,56,65,74,83],
+      [20,29,38,47,56],[20,29,38,47,65],[20,29,38,56,65],[20,29,47,56,65],[20,38,47,56,65],
+      [20,29,56,65,74],[20,29,56,65,83],[20,29,56,74,83],[20,29,65,74,83],[20,56,65,74,83],
+      [29,38,47,56,65],[29,56,65,74,83],
+      [38,47,56,65,74],[38,47,56,65,83],[38,47,56,74,83],[38,47,65,74,83],[38,56,65,74,83],
+      [47,56,65,74,83]
+    ]
+  },
+  3: {
+    base: [3,12,21,30,39,48,57,66,75,84],
+    grids: [
+      [3,12,21,30,39],[3,12,21,30,48],[3,12,21,39,48],[3,12,30,39,48],[3,21,30,39,48],
+      [3,12,39,48,57],[3,12,39,48,66],[3,12,39,57,66],[3,12,48,57,66],[3,39,48,57,66],
+      [3,12,57,66,75],[3,12,57,66,84],[3,12,57,75,84],[3,12,66,75,84],[3,57,66,75,84],
+      [12,21,30,39,48],[12,39,48,57,66],[12,57,66,75,84],
+      [21,30,39,48,57],[21,30,39,48,66],[21,30,39,57,66],[21,30,48,57,66],[21,39,48,57,66],
+      [21,30,57,66,75],[21,30,57,66,84],[21,30,57,75,84],[21,30,66,75,84],[21,57,66,75,84],
+      [30,39,48,57,66],[30,57,66,75,84],
+      [39,48,57,66,75],[39,48,57,66,84],[39,48,57,75,84],[39,48,66,75,84],[39,57,66,75,84],
+      [48,57,66,75,84]
+    ]
+  },
+  4: {
+    base: [4,13,22,31,40,49,58,67,76,85],
+    grids: [
+      [4,13,22,31,40],[4,13,22,31,49],[4,13,22,40,49],[4,13,31,40,49],[4,22,31,40,49],
+      [4,13,40,49,58],[4,13,40,49,67],[4,13,40,58,67],[4,13,49,58,67],[4,40,49,58,67],
+      [4,13,58,67,76],[4,13,58,67,85],[4,13,58,76,85],[4,13,67,76,85],[4,58,67,76,85],
+      [13,22,31,40,49],[13,40,49,58,67],[13,58,67,76,85],
+      [22,31,40,49,58],[22,31,40,49,67],[22,31,40,58,67],[22,31,49,58,67],[22,40,49,58,67],
+      [22,31,58,67,76],[22,31,58,67,85],[22,31,58,76,85],[22,31,67,76,85],[22,58,67,76,85],
+      [31,40,49,58,67],[31,58,67,76,85],
+      [40,49,58,67,76],[40,49,58,67,85],[40,49,58,76,85],[40,49,67,76,85],[40,58,67,76,85],
+      [49,58,67,76,85]
+    ]
+  },
+  5: {
+    base: [5,14,23,32,41,50,59,68,77,86],
+    grids: [
+      [5,14,23,32,41],[5,14,23,32,50],[5,14,23,41,50],[5,14,32,41,50],[5,23,32,41,50],
+      [5,14,41,50,59],[5,14,41,50,68],[5,14,41,59,68],[5,14,50,59,68],[5,41,50,59,68],
+      [5,14,59,68,77],[5,14,59,68,86],[5,14,59,77,86],[5,14,68,77,86],[5,59,68,77,86],
+      [14,23,32,41,50],[14,41,50,59,68],[14,59,68,77,86],
+      [23,32,41,50,59],[23,32,41,50,68],[23,32,41,59,68],[23,32,50,59,68],[23,41,50,59,68],
+      [23,32,59,68,77],[23,32,59,68,86],[23,32,59,77,86],[23,32,68,77,86],[23,59,68,77,86],
+      [32,41,50,59,68],[32,59,68,77,86],
+      [41,50,59,68,77],[41,50,59,68,86],[41,50,59,77,86],[41,50,68,77,86],[41,59,68,77,86],
+      [50,59,68,77,86]
+    ]
+  },
+  6: {
+    base: [6,15,24,33,42,51,60,69,78,87],
+    grids: [
+      [6,15,24,33,42],[6,15,24,33,51],[6,15,24,42,51],[6,15,33,42,51],[6,24,33,42,51],
+      [6,15,42,51,60],[6,15,42,51,69],[6,15,42,60,69],[6,15,51,60,69],[6,42,51,60,69],
+      [6,15,60,69,78],[6,15,60,69,87],[6,15,60,78,87],[6,15,69,78,87],[6,60,69,78,87],
+      [15,24,33,42,51],[15,42,51,60,69],[15,60,69,78,87],
+      [24,33,42,51,60],[24,33,42,51,69],[24,33,42,60,69],[24,33,51,60,69],[24,42,51,60,69],
+      [24,33,60,69,78],[24,33,60,69,87],[24,33,60,78,87],[24,33,69,78,87],[24,60,69,78,87],
+      [33,42,51,60,69],[33,60,69,78,87],
+      [42,51,60,69,78],[42,51,60,69,87],[42,51,60,78,87],[42,51,69,78,87],[42,60,69,78,87],
+      [51,60,69,78,87]
+    ]
+  },
+  7: {
+    base: [7,16,25,34,43,52,61,70,79,88],
+    grids: [
+      [7,16,25,34,43],[7,16,25,34,52],[7,16,25,43,52],[7,16,34,43,52],[7,25,34,43,52],
+      [7,16,43,52,61],[7,16,43,52,70],[7,16,43,61,70],[7,16,52,61,70],[7,43,52,61,70],
+      [7,16,61,70,79],[7,16,61,70,88],[7,16,61,79,88],[7,16,70,79,88],[7,61,70,79,88],
+      [16,25,34,43,52],[16,43,52,61,70],[16,61,70,79,88],
+      [25,34,43,52,61],[25,34,43,52,70],[25,34,43,61,70],[25,34,52,61,70],[25,43,52,61,70],
+      [25,34,61,70,79],[25,34,61,70,88],[25,34,61,79,88],[25,34,70,79,88],[25,61,70,79,88],
+      [34,43,52,61,70],[34,61,70,79,88],
+      [43,52,61,70,79],[43,52,61,70,88],[43,52,61,79,88],[43,52,70,79,88],[43,61,70,79,88],
+      [52,61,70,79,88]
+    ]
+  },
+  8: {
+    base: [8,17,26,35,44,53,62,71,80,89],
+    grids: [
+      [8,17,26,35,44],[8,17,26,35,53],[8,17,26,44,53],[8,17,35,44,53],[8,26,35,44,53],
+      [8,17,44,53,62],[8,17,44,53,71],[8,17,44,62,71],[8,17,53,62,71],[8,44,53,62,71],
+      [8,17,62,71,80],[8,17,62,71,89],[8,17,62,80,89],[8,17,71,80,89],[8,62,71,80,89],
+      [17,26,35,44,53],[17,44,53,62,71],[17,62,71,80,89],
+      [26,35,44,53,62],[26,35,44,53,71],[26,35,44,62,71],[26,35,53,62,71],[26,44,53,62,71],
+      [26,35,62,71,80],[26,35,62,71,89],[26,35,62,80,89],[26,35,71,80,89],[26,62,71,80,89],
+      [35,44,53,62,71],[35,62,71,80,89],
+      [44,53,62,71,80],[44,53,62,71,89],[44,53,62,80,89],[44,53,71,80,89],[44,62,71,80,89],
+      [53,62,71,80,89]
+    ]
+  },
+  9: {
+    base: [9,18,27,36,45,54,63,72,81,90],
+    grids: [
+      [9,18,27,36,45],[9,18,27,36,54],[9,18,27,45,54],[9,18,36,45,54],[9,27,36,45,54],
+      [9,18,45,54,63],[9,18,45,54,72],[9,18,45,63,72],[9,18,54,63,72],[9,45,54,63,72],
+      [9,18,63,72,81],[9,18,63,72,90],[9,18,63,81,90],[9,18,72,81,90],[9,63,72,81,90],
+      [18,27,36,45,54],[18,45,54,63,72],[18,63,72,81,90],
+      [27,36,45,54,63],[27,36,45,54,72],[27,36,45,63,72],[27,36,54,63,72],[27,45,54,63,72],
+      [27,36,63,72,81],[27,36,63,72,90],[27,36,63,81,90],[27,36,72,81,90],[27,63,72,81,90],
+      [36,45,54,63,72],[36,63,72,81,90],
+      [45,54,63,72,81],[45,54,63,72,90],[45,54,63,81,90],[45,54,72,81,90],[45,63,72,81,90],
+      [54,63,72,81,90]
+    ]
+  }
+};
+
+// Gains rules
+const PAIRS_TABLE = { 5: 10, 4: 6, 3: 3, 2: 1, 1: 0, 0: 0 };
+
+let activeBtn = null;
+let tirageNums = [];
+let checkResults = null;
+
+// ============================================================
+// RENDER BUTTONS
+// ============================================================
+function renderButtons() {
+  const grid = document.getElementById('buttonsGrid');
+  grid.innerHTML = '';
+
+  for (let b = 1; b <= 9; b++) {
+    const base = BOUTONS_DATA[b].base;
+    const isActive = activeBtn === b;
+
+    // Red dot appears as soon as ANY entered number matches the button's base numbers
+    const hitNums = tirageNums.length > 0 ? base.filter(n => tirageNums.includes(n)) : [];
+    const hasHit = hitNums.length > 0;
+
+    const div = document.createElement('div');
+    div.className = 'btn-loto no-select' + (isActive ? ' active' : '') + (hasHit ? ' winning' : '');
+    div.onclick = () => selectBtn(b);
+
+    const hitLabel = hasHit
+      ? `<div class="btn-hit-count">${hitNums.length}✓</div>`
+      : `<div class="btn-hit-count invis">—</div>`;
+
+    div.innerHTML = `
+      <div class="btn-dot ${hasHit ? 'active-dot' : ''}"></div>
+      <div class="btn-number">${b}</div>
+      <div class="btn-label">BOUTON ${b}<br>36 GRILLES</div>
+      ${hitLabel}
+    `;
+    grid.appendChild(div);
+  }
+}
+
+// ============================================================
+// SELECT BUTTON
+// ============================================================
+function selectBtn(b) {
+  activeBtn = b;
+  renderButtons();
+  renderGrids();
+  updateStats();
+}
+
+// ============================================================
+// RENDER GRIDS
+// ============================================================
+function renderGrids() {
+  const title = document.getElementById('gridsTitle');
+  const count = document.getElementById('gridsCount');
+  const list = document.getElementById('gridsList');
+
+  if (!activeBtn) {
+    title.textContent = 'SÉLECTIONNEZ UN BOUTON';
+    count.textContent = '';
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">🎰</div>Appuyez sur un bouton</div>';
+    return;
+  }
+
+  const data = BOUTONS_DATA[activeBtn];
+  title.textContent = `BOUTON ${activeBtn} — GRILLES`;
+  count.textContent = `${data.grids.length} grilles`;
+
+  list.innerHTML = '';
+  let winCount = 0;
+
+  data.grids.forEach((grid, idx) => {
+    const hits = tirageNums.length === 5 ? grid.filter(n => tirageNums.includes(n)).length : 0;
+    if (hits >= 2) winCount++;
+
+    const pairs = PAIRS_TABLE[hits] || 0;
+    const isWin = pairs > 0;
+
+    const row = document.createElement('div');
+    row.className = 'grid-row' + (isWin ? ' has-win' : '');
+
+    const balls = grid.map(n => {
+      const isHit = tirageNums.includes(n) && tirageNums.length === 5;
+      return `<div class="ball ${isHit ? 'ball-hit' : 'ball-normal'}">${n}</div>`;
+    }).join('');
+
+    let badgeHtml = '';
+    if (tirageNums.length === 5) {
+      let cls = `win-${hits >= 5 ? 5 : hits <= 2 ? 2 : hits}`;
+      if (hits < 2) cls = 'win-0';
+      const label = hits >= 2 ? `${pairs}P` : (hits === 1 ? '—' : '✗');
+      badgeHtml = `<div class="win-badge ${cls}">${label}</div>`;
+    }
+
+    row.innerHTML = `
+      <div class="grid-num">#${idx+1}</div>
+      <div class="grid-balls">${balls}</div>
+      ${badgeHtml}
+    `;
+    list.appendChild(row);
+  });
+}
+
+// ============================================================
+// VERIFY GAINS
+// ============================================================
+function verifierGains() {
+  const inputs = [1,2,3,4,5].map(i => parseInt(document.getElementById(`t${i}`).value));
+  
+  if (inputs.some(isNaN) || inputs.some(n => n < 1 || n > 90)) {
+    showToast('⚠️ Entrez 5 numéros valides (1-90)');
+    return;
+  }
+
+  const unique = [...new Set(inputs)];
+  if (unique.length !== 5) {
+    showToast('⚠️ Les 5 numéros doivent être différents');
+    return;
+  }
+
+  tirageNums = inputs;
+
+  // Update drawn balls display
+  inputs.forEach((n, i) => {
+    const ball = document.getElementById(`db${i}`);
+    ball.textContent = n;
+    ball.classList.remove('empty');
+  });
+
+  // Calculate gains for ALL buttons
+  checkResults = {};
+  let totalPairs = 0;
+
+  for (let b = 1; b <= 9; b++) {
+    const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0, 0: 0 };
+    BOUTONS_DATA[b].grids.forEach(grid => {
+      const hits = grid.filter(n => tirageNums.includes(n)).length;
+      counts[hits]++;
+    });
+    const pairs = (counts[5]*10) + (counts[4]*6) + (counts[3]*3) + (counts[2]*1);
+    checkResults[b] = { counts, pairs };
+    totalPairs += pairs;
+  }
+
+  // Render gains
+  renderGains(totalPairs);
+  renderButtons();
+
+  if (activeBtn) {
+    renderGrids();
+  }
+
+  updateStats();
+  showToast(`✅ Vérification terminée — ${totalPairs} paires au total`);
+}
+
+// ============================================================
+// RENDER GAINS TABLE
+// ============================================================
+function renderGains(totalPairs) {
+  const section = document.getElementById('gainsSection');
+  const body = document.getElementById('gainsBody');
+  section.style.display = 'block';
+
+  body.innerHTML = '';
+
+  // Per-button summary
+  for (let b = 1; b <= 9; b++) {
+    const r = checkResults[b];
+    if (r.pairs > 0) {
+      const row = document.createElement('div');
+      row.className = 'gain-row';
+      row.innerHTML = `
+        <span class="gain-label">BOUTON ${b}</span>
+        <span class="gain-value highlight">${r.pairs} paire${r.pairs > 1 ? 's' : ''}</span>
+      `;
+      body.appendChild(row);
+    }
+  }
+
+  // Detail breakdown
+  const allCounts = { 5:0, 4:0, 3:0, 2:0 };
+  for (let b = 1; b <= 9; b++) {
+    const c = checkResults[b].counts;
+    allCounts[5] += c[5];
+    allCounts[4] += c[4];
+    allCounts[3] += c[3];
+    allCounts[2] += c[2];
+  }
+
+  const details = [
+    { match: 5, label: '5 bons numéros', pairs: 10 },
+    { match: 4, label: '4 bons numéros', pairs: 6 },
+    { match: 3, label: '3 bons numéros', pairs: 3 },
+    { match: 2, label: '2 bons numéros', pairs: 1 },
+  ];
+
+  details.forEach(d => {
+    if (allCounts[d.match] > 0) {
+      const row = document.createElement('div');
+      row.className = 'gain-row';
+      row.innerHTML = `
+        <span class="gain-label">${d.label} × ${allCounts[d.match]} grille${allCounts[d.match]>1?'s':''} = ${d.pairs}P</span>
+        <span class="gain-value good">${allCounts[d.match] * d.pairs}P</span>
+      `;
+      body.appendChild(row);
+    }
+  });
+
+  // Total
+  const total = document.createElement('div');
+  total.className = 'total-pairs';
+  total.innerHTML = `
+    <span class="total-label">TOTAL PAIRES GAGNÉES</span>
+    <span class="total-value">${totalPairs}</span>
+  `;
+  body.appendChild(total);
+}
+
+// ============================================================
+// UPDATE STATS
+// ============================================================
+function updateStats() {
+  if (!activeBtn) {
+    document.getElementById('statGrids').textContent = '36';
+    document.getElementById('statNums').textContent = '10';
+    document.getElementById('statWins').textContent = '—';
+    document.getElementById('statPairs').textContent = '—';
+    return;
+  }
+
+  const data = BOUTONS_DATA[activeBtn];
+  document.getElementById('statGrids').textContent = data.grids.length;
+  document.getElementById('statNums').textContent = data.base.length;
+
+  if (tirageNums.length === 5 && checkResults) {
+    const r = checkResults[activeBtn];
+    const wins = data.grids.filter(g => g.filter(n => tirageNums.includes(n)).length >= 2).length;
+    document.getElementById('statWins').textContent = wins;
+    document.getElementById('statPairs').textContent = r.pairs;
+  } else {
+    document.getElementById('statWins').textContent = '—';
+    document.getElementById('statPairs').textContent = '—';
+  }
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function resetAll() {
+  tirageNums = [];
+  checkResults = null;
+  [1,2,3,4,5].forEach(i => {
+    document.getElementById(`t${i}`).value = '';
+  });
+  [0,1,2,3,4].forEach(i => {
+    const b = document.getElementById(`db${i}`);
+    b.textContent = '?';
+    b.classList.add('empty');
+  });
+  document.getElementById('gainsSection').style.display = 'none';
+  renderButtons();
+  if (activeBtn) renderGrids();
+  updateStats();
+  showToast('🔄 Réinitialisé');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ============================================================
+// INPUT LIVE UPDATE + AUTO-FOCUS NEXT
+// ============================================================
+function refreshTirageNums() {
+  tirageNums = [1,2,3,4,5]
+    .map(i => parseInt(document.getElementById(`t${i}`).value))
+    .filter(n => !isNaN(n) && n >= 1 && n <= 90);
+}
+
+[1,2,3,4,5].forEach(i => {
+  const el = document.getElementById(`t${i}`);
+
+  el.addEventListener('input', () => {
+    const raw = el.value;
+    const val = parseInt(raw);
+
+    // Update drawn ball preview
+    if (!isNaN(val) && val >= 1 && val <= 90) {
+      const ball = document.getElementById(`db${i-1}`);
+      ball.textContent = val;
+      ball.classList.remove('empty');
+    } else {
+      const ball = document.getElementById(`db${i-1}`);
+      ball.textContent = '?';
+      ball.classList.add('empty');
+    }
+
+    // Refresh tirageNums and update red dots live
+    refreshTirageNums();
+    renderButtons();
+
+    // Auto-advance when 2 valid digits entered
+    if (raw.length >= 2 && !isNaN(val) && val >= 1 && val <= 90) {
+      const next = document.getElementById(`t${i + 1}`);
+      if (next) { next.focus(); next.select(); }
+    }
+  });
+
+  // Also allow jumping with Enter key
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const next = document.getElementById(`t${i + 1}`);
+      if (next) { next.focus(); next.select(); }
+      else { verifierGains(); }
+    }
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderButtons();
+updateStats();
+
+// Service Worker pour mode hors connexion
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
